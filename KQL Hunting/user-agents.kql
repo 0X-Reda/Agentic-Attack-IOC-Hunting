@@ -1,0 +1,37 @@
+let UAs = dynamic([
+    "ARTEX-worker/1.0",
+    "ArtEx/1.0",
+    "AutoPT/1.0",
+    "Claude-User (claude-code/2.1.98; +https://support.anthropic.com/)",
+    "CyberStrikeAI/1.0",
+    "CyberStrikeAI/1.7.11",
+    "CyberStrikeAI/1.7.4",
+    "Decepticon/1.0",
+    "LazyOwn/1.0",
+    "LocalScraper/1.0",
+    "Mitsu/0.1 (terminal assistant; public search)",
+    "NeuroSploit/4.4.3",
+    "NyxStrike/1.0",
+    "PentestCopilot/1.0",
+    "ReconProbe/1.0",
+    "RedAmon/4.7",
+    "blitzstrike/1.0",
+    "clearwing-asm/0.5",
+    "deepseek-harness/0.0.1",
+    "pentest-ai/1.6.2",
+    "pentesterflow/0.1"
+]);
+AADSignInEventsBeta
+| where Timestamp > ago(30d)
+| where isnotempty(UserAgent)
+| where UserAgent has_any (UAs)
+| project
+    Timestamp,
+    AccountDisplayName,
+    IPAddress,
+    Application,
+    UserAgent,
+    DeviceName,
+    LogonType,
+    ErrorCode
+| order by Timestamp desc
