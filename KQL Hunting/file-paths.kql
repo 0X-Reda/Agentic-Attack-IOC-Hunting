@@ -1,6 +1,3 @@
-// file_path: 67 indicators, confidence high. Generated 2026-12-08.
-// Source: github.com/ThreatDefence/agentic-attack-detections (MIT)
-// A match is a lead to investigate, not proof of compromise.
 let Indicators = datatable(IOC:string, Confidence:string, Category:string, Framework:string, Source:string, SourceUrl:string, Context:string) [
     ".claude/agent-memory/pentest-global/", "high", "tool-footprint", "pentest-agent-suite", "ThreatDefence review of the Pentest Agent Suite source code", "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/tools/global_brain.py#L9", "Cross-engagement memory of Pentest Agent Suite (tools/global_brain.py), under the user's Claude config folder",
     ".claude/raptor.env", "high", "tool-footprint", "raptor", "ThreatDefence review of the RAPTOR source code", "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/.claude/settings.json#L3", "Claude Code environment file of a RAPTOR checkout (CLAUDE_ENV_FILE in .claude/settings.json), written by its SessionStart hook with export RAPTOR_DIR=",
