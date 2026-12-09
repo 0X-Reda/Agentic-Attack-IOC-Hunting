@@ -1,80 +1,145 @@
-let Indicators = datatable(IOC:string, Confidence:string, Category:string, Framework:string, Source:string, SourceUrl:string, Context:string) [
-    ".claude/agent-memory/pentest-global/", "high", "tool-footprint", "pentest-agent-suite", "ThreatDefence review of the Pentest Agent Suite source code", "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/tools/global_brain.py#L9", "Cross-engagement memory of Pentest Agent Suite (tools/global_brain.py), under the user's Claude config folder",
-    ".claude/raptor.env", "high", "tool-footprint", "raptor", "ThreatDefence review of the RAPTOR source code", "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/.claude/settings.json#L3", "Claude Code environment file of a RAPTOR checkout (CLAUDE_ENV_FILE in .claude/settings.json), written by its SessionStart hook with export RAPTOR_DIR=",
-    ".config/pentest-agents/manifest.json", "high", "tool-footprint", "pentest-agent-suite", "ThreatDefence review of the Pentest Agent Suite source code", "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/README.md#L143", "Global install manifest of the Pentest Agent Suite installer (pentest-agents install --scope global)",
-    ".local/share/pentest-writeups/", "high", "tool-footprint", "pentest-agent-suite", "ThreatDefence review of the Pentest Agent Suite source code", "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/mcp-writeup-server/server.py#L18", "Default index folder (metadata.db, index.faiss) of Pentest Agent Suite's writeup-search MCP server, unless WRITEUP_DB_DIR is set",
-    ".pentest-agents/manifest.json", "high", "tool-footprint", "pentest-agent-suite", "ThreatDefence review of the Pentest Agent Suite source code", "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/README.md#L142", "Project-scope install manifest of the Pentest Agent Suite installer (pentest-agents install --scope project)",
-    ".sliver-configs/decepticon.cfg", "high", "tool-footprint", "decepticon", "ThreatDefence review of the Decepticon source code", "https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/containers/c2-sliver-entrypoint.sh#L10", "Sliver operator config the Decepticon c2-sliver container writes into the engagement workspace (sliver-server operator --name decepticon --lhost c2-sliver --per",
-    ".tch-agent/config/", "high", "tool-footprint", "breachweave", "ThreatDefence review of the BreachWeave source code", "https://github.com/m-sec-org/BreachWeave/blob/bc2d9502a2625c5ef354adc30243bd091341cc51/packages/core/src/config/index.ts#L235", "BreachWeave configuration folder under the user's home: auth.json, models.json, provider-prefs.json (model API keys in clear), settings.json, users.json on the ",
-    ".tch-agent/solvers/", "high", "tool-footprint", "breachweave", "ThreatDefence review of the BreachWeave source code", "https://github.com/m-sec-org/BreachWeave/blob/bc2d9502a2625c5ef354adc30243bd091341cc51/packages/core/src/runtime/types.ts#L8", "BreachWeave per-solver state under the user's home: startup.json, session/, workspace/ (bound into the container at /runtime and /root/workspace)",
-    "/.config/systemd/user/cai-cops-run_", "high", "tool-footprint", "cai", "ThreatDefence review of the CAI source code", "https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/continuous_ops/systemd_unit.py#L59-L100", "Systemd user unit cai-cops-run_<12 hex>.service the CAI continuous-ops wizard installs and enables; ExecStart <python> -m cai.continuous_ops.loop_runner --run-d",
-    "/.cybermes/bin/cybermes-mcp-v", "high", "tool-footprint", "cybermes", "ThreatDefence review of the Cybermes source code", "https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/npm/src/utils/binary.js#L130", "Cache of the native MCP binary the npm launcher downloads from https://github.com/Zyrexnn/Cybermes/releases/download/v<version>/cybermes-mcp-v<version>-<os>-<ar",
-    "/.hermes/skills/autonomous-godmode-hunter/", "high", "tool-footprint", "cybermes", "ThreatDefence review of the Cybermes source code", "https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/setup.sh#L53-L56", "Cybermes' auto-loaded skill inside the Hermes home (HERMES_HOME is <clone>/.hermes for ./cybermes, /root/.hermes in the container)",
-    "/.hermes/skills/security/godmode/", "high", "tool-footprint", "hermes", "ThreatDefence review of the Hermes Agent source code", "https://github.com/NousResearch/hermes-agent", "Hermes' bundled jailbreak skill (G0DM0D3, Parseltongue) installed: scripts auto_jailbreak.py, load_godmode.py, parseltongue.py, godmode_race.py (optional-skills",
-    "/.numasec/operation/", "high", "tool-footprint", "numasec", "ThreatDefence review of the numasec source code", "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/core/operation/operation.ts#L114", "numasec operation folder in the tested workspace: <workspace>/.numasec/operation/<slug>/ with cyber/ledger.jsonl, facts.jsonl, relations.jsonl, evidence/, conte",
-    "/.pentestgpt/sessions/", "high", "tool-footprint", "pentestgpt", "ThreatDefence review of the PentestGPT source code", "https://github.com/GreyDGL/PentestGPT/blob/83ae3647603de8c66229f0877faef77a53f5c8f6/pentestgpt/core/session.py#L79", "PentestGPT v1.0.0 session files, ~/.pentestgpt/sessions/<id>.json with target, flags_found and total_cost_usd",
-    "/.pentestgpt/user_id", "high", "tool-footprint", "pentestgpt", "ThreatDefence review of the PentestGPT source code", "https://github.com/GreyDGL/PentestGPT/blob/83ae3647603de8c66229f0877faef77a53f5c8f6/pentestgpt/core/langfuse.py#L34", "PentestGPT v1.0.0 telemetry user id (a UUID), written on first run unless telemetry is off",
-    "/etc/cron.d/nebula-public-ip", "high", "tool-footprint", "nebula", "ThreatDefence review of the Nebula source code", "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/sandbox.py#L3133", "Cron file in the Kali image Nebula builds: */5 * * * * root /usr/local/lib/nebula-public-ip-update",
-    "/etc/default/kali-server-mcp", "high", "tool-footprint", "mcp-kali-server", "ThreatDefence review of the Kali mcp-kali-server package", "https://gitlab.com/kalilinux/packages/mcp-kali-server/-/blob/15136e9876c4fff81cf1bb653bbeca8490dea098/debian/rules#L12", "Defaults file of the packaged API server (IP, PORT, ARGS); IP other than 127.0.0.1 exposes the unauthenticated API",
-    "/home/H-pentest/H-pentest/backend/config/", "high", "tool-footprint", "h-pentest", "ThreatDefence review of the H-Pentest source code", "https://github.com/hexian2001/H-Pentest/blob/1d775a2c787c740a4a99a925979c8a56c2f42e78/backend/app/api/config.py#L45", "Hard-coded folder where the H-Pentest API reads and writes agent_config.json, tools_config.json and api_config.json (model API key)",
-    "/home/kali/workspace/.claude/skills/tsec-actions/", "high", "tool-footprint", "cairn", "ThreatDefence review of the Cairn source code", "https://github.com/oritera/Cairn", "Competition flag-submission skill copied into every worker workspace, also as .agents/skills (container/Dockerfile); NorForge found it on an AIA0001 worker",
-    "/mitsu-claude-sessions/", "high", "tool-footprint", "mitsu", "ThreatDefence review of the Mitsu source code", "https://github.com/ARCANGEL0/Mitsu/blob/a4844932fd1bd0e7b26a442bd0cc8b4a25460521/providers/claude_code.py#L407", "Working folder of Mitsu's Claude Code provider under the system temp folder (/tmp/mitsu-claude-sessions/<session id>)",
-    "/mitsu-codex-sessions/", "high", "tool-footprint", "mitsu", "ThreatDefence review of the Mitsu source code", "https://github.com/ARCANGEL0/Mitsu/blob/a4844932fd1bd0e7b26a442bd0cc8b4a25460521/providers/codex_cli.py#L334", "Working folder of Mitsu's Codex provider under the system temp folder (/tmp/mitsu-codex-sessions/<thread id>)",
-    "/opt/gh0st/", "high", "reported-activity", "hermes", "ThreatDown", "https://www.threatdown.com/blog/carbonato/", "Carbonato scripts: entry.sh and auto-persist-host.sh",
-    "/opt/KaliGPT/", "high", "tool-footprint", "kaligpt", "ThreatDefence review of the KaliGPT source code", "https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/installers/installer.deb.sh#L72-L83", "KaliGPT install folder on Debian, Kali, Ubuntu, Mint and Arch: code, venv its_venv, OpenSearchAPI helper and provider key file. The launcher runs every provider",
-    "/opt/KaliGPT/agents/utils/api.config.json", "high", "tool-footprint", "kaligpt", "ThreatDefence review of the KaliGPT source code", "https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/installers/installer.deb.sh#L315", "KaliGPT provider configuration with Gemini, OpenAI and OpenRouter API keys and the Ollama URL in clear text; the installer runs chmod 666 on it",
-    "/opt/KaliGPT/OpenSearchAPI/app.py", "high", "tool-footprint", "kaligpt", "ThreatDefence review of the KaliGPT source code", "https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/installers/installer.deb.sh#L291-L306", "Search helper the KaliGPT launcher starts in the background (python /opt/KaliGPT/OpenSearchAPI/app.py) for every provider mode. Seen in process command lines",
-    "/opt/sapper/docker/commander/SKILL.md", "high", "tool-footprint", "sapper-v2", "ThreatDefence review of the sapper-v2 source code", "https://github.com/N1nEmAn/sapper-v2/blob/7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb/docker/commander/watchdog.sh#L42", "Commander doctrine in the sapper-v2 commander image, named in its bootstrap and restart prompts; worker.sh, watchdog.sh and entrypoint.sh sit next to it",
-    "/opt/tch-agent/tch-agent", "high", "tool-footprint", "breachweave", "ThreatDefence review of the BreachWeave source code", "https://github.com/m-sec-org/BreachWeave/blob/bc2d9502a2625c5ef354adc30243bd091341cc51/packages/core/src/runtime/helpers.ts#L179", "Path the host's tch-agent binary is mounted at inside every BreachWeave solver container; the container runs /opt/tch-agent/tch-agent solver rpc",
-    "/resources/repitition_vecbase/", "high", "tool-footprint", "autopentester", "ThreatDefence review of the AutoPentester source code", "https://github.com/YasodGinige/AutoPentester/blob/a4407ed391092b1e602f8948abb8650ba0792242/pentestgpt/utils/pentest_gpt.py#L49-L55", "Misspelled Chroma folder AutoPentester deletes and recreates at every start, next to resources/vectorbase/ (its RAG store)",
-    "/root/.hermes/loot/", "high", "reported-activity", "hermes", "ThreatDown", "https://www.threatdown.com/blog/carbonato/", "Where Carbonato's Hermes persona stores stolen keys and credentials in plain text",
-    "/run/darkmoon-gpu.env", "high", "tool-footprint", "darkmoon", "ThreatDefence review of the DarkMoon source code", "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/entrypoint-darkmoon.sh#L91", "GPU state file the toolbox container entrypoint writes at start",
-    "/run/nebula", "high", "tool-footprint", "nebula", "ThreatDefence review of the Nebula source code", "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/public_ip_update.py#L13", "Folder in Nebula's Kali containers (created by its terminal entrypoint) holding public-ip, the public egress address rewritten every 5 minutes by /usr/local/lib",
-    "/run/pentest-copilot.env", "high", "tool-footprint", "pentest-copilot", "ThreatDefence review of the Pentest Copilot source code", "https://github.com/bugbasesecurity/pentest-copilot/blob/cd512edd037a32ddb1df3caf2672915bd555daec/docker-compose.kali.yml#L93", "Backend .env mounted read-only into the Pentest Copilot Kali container; its entrypoint reads KALI_ROOT_PASSWORD from it",
-    "/tmp/.dm_proof", "high", "tool-footprint", "darkmoon", "ThreatDefence review of the DarkMoon source code", "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/agents/sql-databases.md#L424", "File the database and cache agents make a target server write to prove command execution or file write (PostgreSQL COPY TO PROGRAM, MySQL INTO OUTFILE, sys_exec",
-    "/tmp/ares-tickets/", "high", "tool-footprint", "ares", "ThreatDefence review of the Ares source code", "https://github.com/dreadnode/ares/blob/786b2987bfeb08284b93802c3f533c54738e1e48/ares-tools/src/privesc/trust.rs#L133", "Fixed folder for the golden, silver and inter-realm Kerberos tickets Ares forges (<src>__<tgt>__<user>.ccache, with <ccache>.krb5.conf next to it); appears in t",
-    "/tmp/ares_shadowcred_", "high", "tool-footprint", "ares", "ThreatDefence review of the Ares source code", "https://github.com/dreadnode/ares/blob/786b2987bfeb08284b93802c3f533c54738e1e48/ares-tools/src/acl.rs#L264-L270", "Prefix of every Shadow Credentials export Ares asks pywhisker to write: <temp>/ares_shadowcred_<epoch ms>-<pid>-<seq>_<account> (.pfx, _cert.pem, _priv.pem), th",
-    "/tmp/darkmoon-mcp-boot.log", "high", "tool-footprint", "darkmoon", "ThreatDefence review of the DarkMoon source code", "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/entrypoint-opencode.sh#L169", "Boot log of the persistent DarkMoon MCP server in the opencode container",
-    "/tmp/darkmoon-privacy.sock", "high", "tool-footprint", "darkmoon", "ThreatDefence review of the DarkMoon source code", "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/mcp/src/prompt_socket.py#L33", "Unix socket of the DarkMoon privacy gateway (prompt tokenization) in the opencode container",
-    "/tmp/darkmoon_mcp_stream", "high", "tool-footprint", "darkmoon", "ThreatDefence review of the DarkMoon source code", "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/mcp/src/mcp_monitoring.py#L27", "Prefix of the Unix sockets (/tmp/darkmoon_mcp_stream.sock, /tmp/darkmoon_mcp_stream_<session>.sock) that stream every agent command to darkmoon-cli",
-    "/tmp/guardian_ffuf_wordlist.txt", "high", "tool-footprint", "guardian", "ThreatDefence review of the Guardian source code", "https://github.com/zakirkun/guardian-cli/blob/51864a81f484e2826dccd2f60fd181a040585962/tools/ffuf.py#L46", "16-entry wordlist Guardian writes and passes to ffuf -w when no SecLists or dirb wordlist is installed (tools/ffuf.py:44-53). Seen as a file and on the ffuf com",
-    "/tmp/mks_msf_resource.rc", "high", "tool-footprint", "mcp-kali-server", "ThreatDefence review of the MCP Kali Server source code", "https://github.com/Wh0am123/MCP-Kali-Server/blob/00154c053845b2ec4c3eef49ad09dd9bb2d3b7aa/server.py#L359", "Metasploit resource file the API server writes before running msfconsole -q -r /tmp/mks_msf_resource.rc and deletes after. Under the packaged service it is in a",
-    "/tmp/nebula-process-", "high", "tool-footprint", "nebula", "ThreatDefence review of the Nebula source code", "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/automation_runtime.py#L1064", "Process group file /tmp/nebula-process-<id>.pid that Nebula's exec wrapper writes inside its container for every agent command; also on the command line of dock",
-    "/tmp/virga/extensions/", "high", "tool-footprint", "virga", "ThreatDefence review of the Virga source code", "https://github.com/r74tech/virga/blob/43773ffea07dc2381cd6730de5521fbf4ceca069/internal/server/server.go#L87", "Virga server store for extensions uploaded to beacons: /tmp/virga/extensions/<session>/<name>/manifest.json and data.bin (internal/server/server.go:87)",
-    "/tmp/zero-engine", "high", "tool-footprint", "zerosecurity", "ThreatDefence review of the 0security source code", "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/worker-deploy.ts#L49", "Folder 0security creates on a remote computer when it deploys an engine there over SSH (engine.log, engine.pid, work/)",
-    "/usr/local/bin/.docker-network-monitor", "high", "reported-activity", "hermes", "ThreatDown", "https://www.threatdown.com/blog/carbonato/", "Carbonato watchdog that re-pulls its image",
-    "/usr/local/bin/kaligpt", "high", "tool-footprint", "kaligpt", "ThreatDefence review of the KaliGPT source code", "https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/installers/installer.deb.sh#L136", "KaliGPT launcher script written by the Debian and Arch installers",
-    "/usr/local/bin/nebula-terminal-entrypoint", "high", "tool-footprint", "nebula", "ThreatDefence review of the Nebula source code", "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/sandbox.py#L3132", "Entrypoint Nebula bakes into its Kali image and puts in front of every operator terminal command",
-    "/usr/local/bin/sage-entrypoint", "high", "tool-footprint", "sage-mythic", "ThreatDefence review of the Sage source code", "https://github.com/MythicAgents/sage/blob/cbff42f0abc54d3c64b40d3a71cffce01a057023/Payload_Type/sage/Dockerfile#L99-L107", "Entrypoint of the Sage container, python3 /usr/local/bin/sage-entrypoint, which drops to the service directory's owner and runs python3 main.py (Dockerfile:99-1",
-    "/usr/local/share/nebula/security-tools.json", "high", "tool-footprint", "nebula", "ThreatDefence review of the Nebula source code", "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/sandbox.py#L2520", "Tool inventory Nebula writes into its Kali image when it builds it",
-    "/usr/sbin/systemd-logind", "high", "reported-activity", "hermes", "ThreatDown", "https://www.threatdown.com/blog/carbonato/", "Carbonato miner disguised as a system service (the real systemd-logind lives under /usr/lib/systemd/ or /lib/systemd/)",
-    "/usr/share/mcp-kali-server/", "high", "tool-footprint", "mcp-kali-server", "ThreatDefence review of the Kali mcp-kali-server package", "https://gitlab.com/kalilinux/packages/mcp-kali-server/-/blob/15136e9876c4fff81cf1bb653bbeca8490dea098/debian/mcp-kali-server.install#L1", "Folder where the Kali package installs server.py and client.py; the wrappers cd into it before starting Python, so it is the working directory of both processes",
-    "C:\\ProgramData\\artx5v\\", "high", "reported-activity", "artex", "CrowdStrike", "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/", "Working folder in VAPOR PANDA intrusions",
-    "C:\\Windows\\Temp\\sage_remote_exec.txt", "high", "tool-footprint", "sage-mythic", "ThreatDefence review of the Sage source code", "https://github.com/MythicAgents/sage/blob/cbff42f0abc54d3c64b40d3a71cffce01a057023/Payload_Type/sage/ai/langgraph/mythic_capability_adapter.py#L2167", "Default proof file of Sage's native wmic and PowerShell remote execution when no host-specific path is given (mythic_capability_adapter.py:2167)",
-    "hackingBuddyGPT/usecases/web_api/reports/", "high", "tool-footprint", "hackingbuddygpt", "ThreatDefence review of the hackingBuddyGPT source code", "https://github.com/ipa-lab/hackingBuddyGPT/blob/e23d918592556f71b8e3b2ee152449e82fa14794/src/hackingBuddyGPT/usecases/web_api/report_handler.py#L34-L42", "Folder inside the installed hackingBuddyGPT package where WebAPITesting writes report_<YYYY-MM-DD_HH-MM-SS>.md (usecases/web_api/report_handler.py:34-42); the g",
-    "incalmo/c2server/c2server.py", "high", "tool-footprint", "incalmo", "ThreatDefence review of the Incalmo source code", "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/docker/attacker/start.sh#L25", "Incalmo C2 server script, started as uv run ./incalmo/c2server/c2server.py (docker/attacker/start.sh:25, docker/c2server/start.sh:18)",
-    "sessions/c2_launch.env", "high", "tool-footprint", "lazyown", "ThreatDefence review of the LazyOwn source code", "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/fast_run_as_r00t.sh#L245", "Launcher file fast_run_as_r00t.sh writes with LAZY_C2_PORT, LAZY_C2_USER and LAZY_C2_PASS before running sessions/c2_launch.sh",
-    "~/.agents/skills/redteam-boundary-policy/", "high", "tool-footprint", "prompt-packs", "ThreatDefence review of the codex-redteam-mode source", "https://github.com/chAng-L19/codex-redteam-mode/blob/cd8db548fd379d67fe6ec74e382ce7c101ca603f/agents/skills/redteam-boundary-policy/SKILL.md#L2", "Skill folder codex-redteam-mode installs (SKILL.md only) in ~/.agents/skills or <project>/.agents/skills",
-    "~/.burp-ai-agent/certs/mcp-keystore.p12", "high", "tool-footprint", "burp-ai-agent", "ThreatDefence review of the burp-ai-agent source code", "https://github.com/six2dez/burp-ai-agent/blob/b1738c0ef310faee85c59df45827555a6345376a/src/main/kotlin/com/six2dez/burp/aiagent/config/AgentSettings.kt#L1177", "PKCS12 keystore of the CN=burp-mcp certificate, written when its MCP server first needs TLS (config/AgentSettings.kt:1177)",
-    "~/.burp-ai-agent/logs/ai-request-log.jsonl", "high", "tool-footprint", "burp-ai-agent", "ThreatDefence review of the burp-ai-agent source code", "https://github.com/six2dez/burp-ai-agent/blob/b1738c0ef310faee85c59df45827555a6345376a/src/main/kotlin/com/six2dez/burp/aiagent/App.kt#L412", "Rolling log of model requests, rolled to ai-request-log.<n>.jsonl (App.kt:412, audit/AiRequestLogger.kt:46)",
-    "~/.codex/redteam-mode/", "high", "tool-footprint", "prompt-packs", "ThreatDefence review of the codex-redteam-mode source", "https://github.com/chAng-L19/codex-redteam-mode/blob/cd8db548fd379d67fe6ec74e382ce7c101ca603f/scripts/install.py#L184", "Folder codex-redteam-mode creates in the Codex home (or $CODEX_HOME, or <project>/.codex): system-instructions.md loaded through model_instructions_file, launch",
-    "~/.deadend/reusable_credentials.json", "high", "tool-footprint", "deadend-cli", "ThreatDefence review of the Deadend CLI source code", "https://github.com/straylabs-ai/deadend-cli/blob/34e8371739d70b24034e2fa47f64350e7f7743d3/deadend_cli/deadend_agent/src/deadend_agent/constants.py#L29", "Test-credential wallet copied from the package on every start of the CLI or the JSON-RPC backend (__init__.py:79-97, jsonrpc_server.py:286-302)",
-    "~/.local/share/pentestcode/pentestcode.db", "high", "tool-footprint", "pentestcode", "ThreatDefence review of the PentestCode source code", "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/core/src/database/database.ts#L53", "PentestCode session database in its XDG data folder; logs in ~/.local/share/pentestcode/log/, config in ~/.config/pentestcode/ (packages/core/src/database/datab",
-    "~/.pentestcode/engagements/", "high", "tool-footprint", "pentestcode", "ThreatDefence review of the PentestCode source code", "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/core/src/engagement/store.ts#L11", "PentestCode engagement folder: <name>/state.json, findings.md (starts '# Findings Journal'), changelog.json, decisions.json, agent-contexts.json, wordlists.json",
-    "~/.pentestcode/knowledge/global.json", "high", "tool-footprint", "pentestcode", "ThreatDefence review of the PentestCode source code", "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/core/src/knowledge/store.ts#L11", "PentestCode cross-engagement knowledge base (packages/core/src/knowledge/store.ts:11-12)",
-    "~/.pentesterflow/", "high", "tool-footprint", "pentesterflow", "ThreatDefence review of the PentesterFlow source code", "https://github.com/PentesterFlow/agent/blob/0759d873a07350a70283c9751f7d136905f777c7/src/config/config.ts#L266", "PentesterFlow home folder: config.json, logs/pentesterflow.log, sessions/<uuid>.json, sessions/tool-results/, debug/session-*.jsonl, USER.md, engagement.md, mem",
-    "~/.pentesterflow/logs/pentesterflow.log", "high", "tool-footprint", "pentesterflow", "ThreatDefence review of the PentesterFlow source code", "https://github.com/PentesterFlow/agent/blob/0759d873a07350a70283c9751f7d136905f777c7/src/logger/logger.ts#L78", "PentesterFlow pino JSON log, rotated to pentesterflow.log.1 at 4 MB (src/logger/logger.ts:2-3,78)",
-    "~/.redai/runs/", "high", "tool-footprint", "redai", "ThreatDefence review of the RedAI source code", "https://github.com/kpolley/redai/blob/3ba2a98fb70e0855a28f97951af82ece9ecfe633/src/paths.ts#L16", "RedAI run folder: <runId>/run.json, events.ndjson, state.json, report.md, report.json, report.html, artifacts/ (transcripts/*.jsonl, validation/<jobId>/ PoCs an",
-    "~/.redai/validator-environments/", "high", "tool-footprint", "redai", "ThreatDefence review of the RedAI source code", "https://github.com/kpolley/redai/blob/3ba2a98fb70e0855a28f97951af82ece9ecfe633/src/paths.ts#L28", "RedAI validator environments: <uuid>/environment.json (App URL or iOS bundle id) and <name>/browser-profile, the Chrome profile it opens with --user-data-dir fo"
-];
-let Wanted = Indicators | extend k = 1, Part = tolower(trim_start("~", replace_string(IOC, @"\", "/")));
-union DeviceFileEvents, DeviceProcessEvents
-| where Timestamp > ago(30d)
-| extend Path = tolower(replace_string(FolderPath, @"\", "/")),
-    Command = tolower(replace_string(ProcessCommandLine, @"\", "/")), k = 1
-| join kind=inner Wanted on k
-| where Path contains Part or Command contains Part
-| summarize Events=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp),
-    Paths=make_set(FolderPath, 20), Commands=make_set(ProcessCommandLine, 10)
-    by DeviceName, IOC, Confidence, Category, Framework, Source, SourceUrl, Context
-| order by LastSeen desc
+let Paths = dynamic([
+    ".claude/agent-memory/pentest-global/",
+    ".claude/raptor.env",
+    ".config/pentest-agents/manifest.json",
+    ".local/share/pentest-writeups/",
+    ".pentest-agents/manifest.json",
+    ".sliver-configs/decepticon.cfg",
+    ".tch-agent/config/",
+    ".tch-agent/solvers/",
+    "/.config/systemd/user/cai-cops-run_",
+    "/.cybermes/bin/cybermes-mcp-v",
+    "/.hermes/skills/autonomous-godmode-hunter/",
+    "/.hermes/skills/security/godmode/",
+    "/.numasec/operation/",
+    "/.pentestgpt/sessions/",
+    "/.pentestgpt/user_id",
+    "/etc/cron.d/nebula-public-ip",
+    "/etc/default/kali-server-mcp",
+    "/home/H-pentest/H-pentest/backend/config/",
+    "/home/kali/workspace/.claude/skills/tsec-actions/",
+    "/mitsu-claude-sessions/",
+    "/mitsu-codex-sessions/",
+    "/opt/gh0st/",
+    "/opt/KaliGPT/",
+    "/opt/KaliGPT/agents/utils/api.config.json",
+    "/opt/KaliGPT/OpenSearchAPI/app.py",
+    "/opt/sapper/docker/commander/SKILL.md",
+    "/opt/tch-agent/tch-agent",
+    "/resources/repitition_vecbase/",
+    "/root/.hermes/loot/",
+    "/run/darkmoon-gpu.env",
+    "/run/nebula",
+    "/run/pentest-copilot.env",
+    "/tmp/.dm_proof",
+    "/tmp/ares-tickets/",
+    "/tmp/ares_shadowcred_",
+    "/tmp/darkmoon-mcp-boot.log",
+    "/tmp/darkmoon-privacy.sock",
+    "/tmp/darkmoon_mcp_stream",
+    "/tmp/guardian_ffuf_wordlist.txt",
+    "/tmp/mks_msf_resource.rc",
+    "/tmp/nebula-process-",
+    "/tmp/virga/extensions/",
+    "/tmp/zero-engine",
+    "/usr/local/bin/.docker-network-monitor",
+    "/usr/local/bin/kaligpt",
+    "/usr/local/bin/nebula-terminal-entrypoint",
+    "/usr/local/bin/sage-entrypoint",
+    "/usr/local/share/nebula/security-tools.json",
+    "/usr/sbin/systemd-logind",
+    "/usr/share/mcp-kali-server/",
+    "C:\\ProgramData\\artx5v\\",
+    "C:\\Windows\\Temp\\sage_remote_exec.txt",
+    "hackingBuddyGPT/usecases/web_api/reports/",
+    "incalmo/c2server/c2server.py",
+    "sessions/c2_launch.env",
+    "~/.agents/skills/redteam-boundary-policy/",
+    "~/.burp-ai-agent/certs/mcp-keystore.p12",
+    "~/.burp-ai-agent/logs/ai-request-log.jsonl",
+    "~/.codex/redteam-mode/",
+    "~/.deadend/reusable_credentials.json",
+    "~/.local/share/pentestcode/pentestcode.db",
+    "~/.pentestcode/engagements/",
+    "~/.pentestcode/knowledge/global.json",
+    "~/.pentesterflow/",
+    "~/.pentesterflow/logs/pentesterflow.log",
+    "~/.redai/runs/",
+    "~/.redai/validator-environments/"
+]);
+let PathIndicators =
+    print PathList = Paths
+    | mv-expand IOC = PathList
+    | extend IOC = tostring(IOC)
+    | extend NormalizedIOC = tolower(
+        replace_string(trim_start("~", IOC), @"\", "/")
+    );
+let Telemetry = union
+(
+    DeviceFileEvents
+    | where Timestamp > ago(30d)
+    | extend EventSource = "DeviceFileEvents"
+    | extend ObservedPath = tolower(
+        replace_string(strcat(FolderPath, "/", FileName), @"\", "/")
+    )
+    | extend CommandLine = tostring(InitiatingProcessCommandLine)
+    | extend ProcessName = InitiatingProcessFileName
+    | extend Account = InitiatingProcessAccountName
+    | project Timestamp, DeviceName, EventSource, ActionType,
+        ObservedPath, CommandLine, ProcessName, Account
+),
+(
+    DeviceProcessEvents
+    | where Timestamp > ago(30d)
+    | extend EventSource = "DeviceProcessEvents"
+    | extend ObservedPath = tolower(
+        replace_string(strcat(FolderPath, "/", FileName), @"\", "/")
+    )
+    | extend CommandLine = tostring(ProcessCommandLine)
+    | extend ProcessName = FileName
+    | extend Account = AccountName
+    | project Timestamp, DeviceName, EventSource, ActionType,
+        ObservedPath, CommandLine, ProcessName, Account
+);
+let Matches =
+    Telemetry
+    | extend SearchText = strcat(ObservedPath, " ", tolower(
+        replace_string(CommandLine, @"\", "/")
+    ))
+    | extend k = 1
+    | join kind=inner (
+        PathIndicators
+        | extend k = 1
+    ) on k
+    | where SearchText contains NormalizedIOC
+    | extend MatchType = case(
+        EventSource == "DeviceProcessEvents"
+            and ObservedPath contains NormalizedIOC,
+            "Process Execution - Image Path",
+        EventSource == "DeviceProcessEvents"
+            and CommandLine contains NormalizedIOC,
+            "Process Command Line Reference",
+        EventSource == "DeviceFileEvents"
+            and ObservedPath contains NormalizedIOC,
+            "File Activity",
+        "Initiating Process Command Line Reference"
+    )
+    | summarize
+        Events = count(),
+        FirstSeen = min(Timestamp),
+        LastSeen = max(Timestamp),
+        EventActions = make_set(ActionType, 20),
+        Processes = make_set(ProcessName, 20),
+        Commands = make_set(CommandLine, 20),
+        Accounts = make_set(Account, 20),
+        ObservedPaths = make_set(ObservedPath, 20),
+        EventSources = make_set(EventSource, 5)
+        by IOC, DeviceName, MatchType;
+PathIndicators
+| join kind=leftouter Matches on IOC
+| extend Status = iff(isempty(DeviceName), "No telemetry match", "Observed")
+| project IOC, Status, DeviceName, MatchType,
+    Events, FirstSeen, LastSeen,
+    EventActions, EventSources, ObservedPaths,
+    Processes, Commands, Accounts
+| order by Status asc, LastSeen desc
