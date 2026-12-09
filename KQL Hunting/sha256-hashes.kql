@@ -1,6 +1,3 @@
-// sha256: 30 indicators, confidence high/medium. Generated 2026-12-08.
-// Source: github.com/ThreatDefence/agentic-attack-detections (MIT)
-// A match is a lead to investigate, not proof of compromise.
 let Indicators = datatable(IOC:string, Confidence:string, Category:string, Framework:string, Source:string, SourceUrl:string, Context:string) [
     "0f8c905aa25c86f85454acb7e77bf5c50220c2a82e5b69a33741e55c8a85f2fc", "high", "reported-activity", "hermes", "Hunt.io", "https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent", "VShell stage 1, Linux",
     "12603f7a89c66717661f4695e2f0d474036e42ee1631b2070aa88d590d1b79c3", "medium", "reported-activity", "pentagi", "Hunt.io", "https://hunt.io/blog/papercut-attacker-ai-toolkit-exploit-code-second-rce", "PentAGI certificate presented by 45.142.193.132 on port 33333",
