@@ -1,6 +1,3 @@
-// file_name: 39 indicators, confidence high. Generated 2026-12-08.
-// Source: github.com/ThreatDefence/agentic-attack-detections (MIT)
-// A match is a lead to investigate, not proof of compromise.
 let Indicators = datatable(IOC:string, Confidence:string, Category:string, Framework:string, Source:string, SourceUrl:string, Context:string) [
     ".journald-cache.php", "high", "reported-activity", "hermes", "Hunt.io", "https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent", "PHP web shell posing as a journal cache on a ministry web server (/storage/Counter/nine/.journald-cache.php)",
     ".mitsu-armory-managed", "high", "tool-footprint", "mitsu", "ThreatDefence review of the Mitsu source code", "https://github.com/ARCANGEL0/Mitsu/blob/a4844932fd1bd0e7b26a442bd0cc8b4a25460521/services/redteam_armory.py#L133", "Ownership marker Mitsu writes into each Armory tool folder it installed from source",
