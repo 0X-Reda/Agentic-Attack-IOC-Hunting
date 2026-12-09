@@ -1,6 +1,3 @@
-// user_agent: 151 indicators, confidence high/medium. Generated 2026-12-08.
-// Source: github.com/ThreatDefence/agentic-attack-detections (MIT)
-// A match is a lead to investigate, not proof of compromise.
 let Indicators = datatable(IOC:string, Confidence:string, Category:string, Framework:string, Source:string, SourceUrl:string, Context:string) [
     "0security", "medium", "tool-footprint", "zerosecurity", "ThreatDefence review of the 0security source code", "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/state/device-auth.ts#L758", "0security Kimi device sign-in, with X-Msh-Platform: 0security",
     "0security-audit-sink", "high", "tool-footprint", "zerosecurity", "ThreatDefence review of the 0security source code", "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/engine/src/storage/audit-sink.ts#L126", "0security server mode forwarding its audit log to an operator-configured sink",
